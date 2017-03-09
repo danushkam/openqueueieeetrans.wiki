@@ -11,7 +11,7 @@ Each policy module includes 5 different functions to provide different types of 
 3. Admission priority - What is the admission priority of an incoming packet
 4. Processing priority - What is the processing priority of an incoming packet
 5. Queue select - What queue to be used to enqueue an incoming packet
-6. Scheduling priory - What is the best queue to pick a packet from during egress
+6. Scheduling priory - What is the best queue to pick a packet from at egress
 
 ### 2. Language Toolkit
 
