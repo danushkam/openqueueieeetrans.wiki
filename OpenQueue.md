@@ -31,9 +31,13 @@ Its required to specify its maximum length when a queue is defined. In addition 
 
 _int cong_act(struct oq_queue* queue, struct sk_buff* skb, int argc, ...);_
 
-In addition to imported routines the current implementation also supports a limited set of _inline_ statements to improve the expressivity and usability of the language. It currently supports simple logical expressions involving numeric values and Queue and Packet attributes. For instance you could write logical expressions involving attributes of a queue such as max length, current length, drop count, etc or attributes of a packet such as length, TOS value, TTL, protocol, etc. You can see further details in [InlineStatement.java](https://github.com/danushkam/openqueueieeetrans/blob/master/src/InlineStatement.java). 
+In addition to imported routines the current implementation also supports a limited set of _inline_ statements to improve the expressivity and usability of the language. It currently supports simple logical expressions involving numeric values and Queue and Packet attributes. For instance you could write logical expressions involving attributes of a queue such as max length, current length, drop count, etc or attributes of a packet such as length, TOS value, TTL, protocol, etc. You can see further details in [InlineStatement.java](https://github.com/danushkam/openqueueieeetrans/blob/master/src/InlineStatement.java).
+
+Finally it defines the port. This requires the queues that need to be included in the port plus two functions, one that defines how to pick a queue for an incoming packet and the other that defines scheduling priority.
 
 ### 3. Directory Structure
+
+![Dir](https://github.com/danushkam/openqueueieeetrans/blob/master/images/dir.png)
 
 ### 4. How to Build
 
