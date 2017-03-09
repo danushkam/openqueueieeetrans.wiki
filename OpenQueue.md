@@ -43,11 +43,11 @@ There are five top level directories, _include, policy, qdisc, routine, and src_
 
 ### 4. How to Build
 
-1. Install Linux kernel headers (for Debian). This needs to be done only once.
+* Install Linux kernel headers (for Debian). This needs to be done only once.
 
 `# apt-get install build-essential linux-headers-$(uname -r)`
 
-2. Generate modules
+* Generate modules
 
 `# sh generate.sh`
 
@@ -55,10 +55,54 @@ There are five top level directories, _include, policy, qdisc, routine, and src_
 
 `INFO| Created policy directory "policy/oqp_my_port"`
 
-3. Build kernel modules. The OpenQueue qdisc module is found inside _qdisc_ directory and each policy module is found inside its designated directory inside _policy_ directory.
+* Build kernel modules. The OpenQueue qdisc module is found inside _qdisc_ directory and each policy module is found inside its designated directory inside _policy_ directory.
 
 `# make`
 
+* In addition to that you can find in the root directory, an extended version of _iproute2_ (parent of Linux TC) that supports OpenQueue. Just go inside this directory and try the following command to build and install it.
+
+`# ./configure && make && sudo make install` 
+
 ### 5. How to Install Modules
 
+* Install OpenQueue qdisc
+
+`# sudo insmod qdisc/sch_openqueue.ko`
+
+* You should be able to list it if it is installed correctly
+
+`# lsmod | grep openqueue`
+
+`# sch_openqueue          16384  0`
+
+* Install your policy modules. You may have as many of them as you wish.
+
+`# sudo insmod policy/oqp_my_port/oqp_my_port.ko`
+
+* Check if its installed correctly. If installed correctly you can also see that it is linked with the qdisc module because it has to register itself with it.
+
+`# lsmod | grep my_port`
+
+`oqp_my_port            16384  0`
+
+`sch_openqueue          16384  1 oqp_my_port`
+
 ### 6. Attaching OpenQueue to an Interface
+
+* Use the following command to attach _openqueue_ qdisc to interface _eth0_ with policy _myPort_, which is the same policy we have in this document.
+
+`# sudo tc qdisc add dev eth0 root openqueue policy myPort` 
+
+* If you check status of eth0 using the following command you will see something similar what is listed below.
+
+`# tc qdisc show dev eth0`
+
+`qdisc openqueue 8001: root refcnt 2`
+
+`Port: myPort`
+
+`Queue: q1, Max: 128, Curr: 0, Dropped: 0, Total: 3865`
+
+`Queue: q2, Max: 1024, Curr: 0, Dropped: 0, Total: 0`
+
+As you can see the port _myPort_ has two queues as per the configuration (size 128 and 1024) and each queue has a name, max length, drop count, and a total number of packets that have gone through it since it was attached to the interface.
