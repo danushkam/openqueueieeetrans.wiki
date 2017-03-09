@@ -13,9 +13,13 @@ Each policy module includes 5 different functions to provide different types of 
 5. Queue select - What queue to be used to enqueue an incoming packet
 6. Scheduling priory - What is the best queue to pick a packet from at egress
 
-In addition to that it includes another special function that registers these functions with the core modules when its installed. The idea is to let the core module maintain a registry of policy modules that it can use at runtime. When OpenQueue qdisc is attached to a network interface, policy name is provided as a parameter (Section 6) so that it knows which policy module to use with that particular interface. Furthermore, the OpenQueue qdisc is architected in such a way that it can maintain different private data segments for each interface so that it can be attached to multiple interfaces on a multi-homed network router without interfering with each other. 
+In addition to that it includes another special function that registers these functions with the core modules when its installed. The idea is to let the core module maintain a registry of policy modules that it can use at runtime. When OpenQueue qdisc is attached to a network interface, policy name is provided as a parameter (Section 6) so that it knows which policy module to use with that particular interface. Furthermore, the OpenQueue qdisc is architected in such a way that it can maintain different private data segments for each interface so that it can be attached independently to multiple interfaces on a multi-homed network router. 
 
 ### 2. Language Toolkit
+
+The OpenQueue language toolkit includes a complete set of tools to support "OpenQueue-to-Linux kernel module" code generation. The code generation involves the phases depicted in the following figure.
+
+ 
 
 ### 3. Directory Structure
 
