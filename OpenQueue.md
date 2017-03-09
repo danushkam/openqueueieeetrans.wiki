@@ -25,6 +25,10 @@ Here the preprocessor makes sure a given language file is compliant with OpenQue
 
 ![Sample Policy](https://github.com/danushkam/openqueueieeetrans/blob/master/images/policy.png)
 
+The _import_ statement defines external routines implemented in C. You can have as many import statement as you need and these routines correspond to the 5 types of function mentioned in section 1. The preprocessor validates signatures of these routines to check if they are compliant with the current Linux kernel based implementation. Users can write their own routines as long as they are valid. OpenQueue code generation process terminates giving enough details about the errors if these sanity checks fail.
+
+Its required to specify its maximum length when a queue is defined. In addition to length a queue has 4 other attributes, the function labels for congestion condition, congestion action, admission priority, and processing priority. These function labels should match the routine names given in the import statements. 
+
 ### 3. Directory Structure
 
 ### 4. How to Build
