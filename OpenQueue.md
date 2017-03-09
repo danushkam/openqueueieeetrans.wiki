@@ -27,7 +27,11 @@ Here the preprocessor makes sure a given language file is compliant with OpenQue
 
 The _import_ statement defines external routines implemented in C. You can have as many import statement as you need and these routines correspond to the 5 types of function mentioned in section 1. The preprocessor validates signatures of these routines to check if they are compliant with the current Linux kernel based implementation. Users can write their own routines as long as they are valid. OpenQueue code generation process terminates giving enough details about the errors if these sanity checks fail.
 
-Its required to specify its maximum length when a queue is defined. In addition to length a queue has 4 other attributes, the function labels for congestion condition, congestion action, admission priority, and processing priority. These function labels should match the routine names given in the import statements. 
+Its required to specify its maximum length when a queue is defined. In addition to length a queue has 4 other attributes, the function labels for congestion condition, congestion action, admission priority, and processing priority. These function labels should match the names of the imported routines. A function can have zero or more parameters (e.g. both _cong_act(0.85)_ and _cong_act_ are valid) and the user is required to provide only those that make sense at the time of writing the OpenQueue language file. For instance the actual C routine for _cong_act_ has the following signature even though the user does not have to worry about lower level parameters.
+
+_int cong_act(struct oq_queue* queue, struct sk_buff* skb, int argc, ...);_
+
+In addition to imported routines the current implementation also supports a limited set of _inline_ statements to improve the expressivity and usability of the language. It currently supports simple logical expressions involving numeric values and Queue and Packet attributes. For instance you could write logical expressions involving attributes of a queue such as max length, current length, drop count, etc or attributes of a packet such as length, TOS value, TTL, protocol, etc. You can see further details in [InlineStatement.java](https://github.com/danushkam/openqueueieeetrans/blob/master/src/InlineStatement.java). 
 
 ### 3. Directory Structure
 
