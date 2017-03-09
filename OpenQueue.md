@@ -19,7 +19,7 @@ In addition to that it includes another special function that registers these fu
 
 The OpenQueue language toolkit includes a complete set of tools to support "OpenQueue-to-Linux kernel module" code generation. The code generation involves the phases depicted in the following figure.
 
- 
+![Code Generation](https://github.com/danushkam/openqueueieeetrans/blob/master/images/code_gen.png)
 
 ### 3. Directory Structure
 
