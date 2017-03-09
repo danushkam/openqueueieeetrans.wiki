@@ -1,6 +1,6 @@
-**1. Introduction**
+### 1. Introduction
 
-**2. Directory Structure**
+2. Directory Structure
 
 3. How to Build
 
