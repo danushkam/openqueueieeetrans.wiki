@@ -17,9 +17,13 @@ In addition to that it includes another special function that registers these fu
 
 ### 2. Language Toolkit
 
-The OpenQueue language toolkit includes a complete set of tools to support "OpenQueue-to-Linux kernel module" code generation. The code generation involves the phases depicted in the following figure.
+The OpenQueue language toolkit includes a complete set of tools to support "OpenQueue-to-Linux kernel module" code generation that has the phases depicted in the following figure.
 
 ![Code Generation](https://github.com/danushkam/openqueueieeetrans/blob/master/images/code_gen.png)
+
+Here the preprocessor makes sure a given language file is compliant with OpenQueue syntax and semantics. Heres a sample language file that defines two queues, their attributes, and a port that encapsulates the queues.
+
+![Sample Policy](https://github.com/danushkam/openqueueieeetrans/blob/master/images/policy.png)
 
 ### 3. Directory Structure
 
