@@ -5,7 +5,7 @@ Current OpenQueue implementation can be used with any Linux-based Network Operat
 The OpenQueue runtime environment consists of a core kernel module and a bunch of policy modules that are generated using our language toolkit. The core module needs to be installed first and policy modules can be installed/uninstalled independent from other modules. This enables updating policy modules as required without disrupting the runtime.
 
 Each policy module includes 5 different functions to provide different types of runtime actions required in OpenQueue. These include,
-1. Congestion condition - Check if a given queue is congested
+1. _Congestion condition_ - Check if a given queue is congested
 
 2. Congestion action - What action to perform (drop packet, drop tail, drop head, etc) if a queue is congested
 3. Admission priority - What is the admission priority of an incoming packet
