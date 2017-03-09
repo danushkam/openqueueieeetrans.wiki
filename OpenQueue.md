@@ -29,7 +29,7 @@ The _import_ statement defines external routines implemented in C. You can have 
 
 Its required to specify its maximum length when a queue is defined. In addition to length a queue has 4 other attributes, the function labels for congestion condition, congestion action, admission priority, and processing priority. These function labels should match the names of the imported routines. A function can have zero or more parameters (e.g. both _cong_act(0.85)_ and _cong_act_ are valid) and the user is required to provide only those that make sense at the time of writing the OpenQueue language file. For instance the actual C routine for _cong_act_ has the following signature even though the user does not have to worry about lower level parameters.
 
-_int cong_act(struct oq_queue* queue, struct sk_buff* skb, int argc, ...);_
+`int cong_act(struct oq_queue* queue, struct sk_buff* skb, int argc, ...);`
 
 In addition to imported routines the current implementation also supports a limited set of _inline_ statements to improve the expressivity and usability of the language. It currently supports simple logical expressions involving numeric values and Queue and Packet attributes. For instance you could write logical expressions involving attributes of a queue such as max length, current length, drop count, etc or attributes of a packet such as length, TOS value, TTL, protocol, etc. You can see further details in [InlineStatement.java](https://github.com/danushkam/openqueueieeetrans/blob/master/src/InlineStatement.java).
 
@@ -42,6 +42,22 @@ Finally it defines the port. This requires the queues that need to be included i
 There are five top level directories, _include, policy, qdisc, routine, and src_ where the generated policy modules reside inside _policy_. Each module gets its own directory and a Makefile. Language parser, preprocessor, etc reside in _src_. External C routines go inside _routine_. OpenQueue policy files are located in the root directory along with _generate.sh_ that takes care of building code generation binaries and kernel module for each policy file.
 
 ### 4. How to Build
+
+1. Install Linux kernel headers (for Debian). This needs to be done only once.
+
+`# apt-get install build-essential linux-headers-$(uname -r)`
+
+2. Generate modules
+
+`# sh generate.sh`
+
+`INFO| Generating policy module oqp_my_port (myPort) ...`
+
+`INFO| Created policy directory "policy/oqp_my_port"`
+
+3. Build kernel modules. The OpenQueue qdisc module is found inside _qdisc_ directory and each policy module is found inside its designated directory inside _policy_ directory.
+
+`# make`
 
 ### 5. How to Install Modules
 
